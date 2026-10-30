@@ -59,3 +59,63 @@ export function playPageFlip() {
   src.start(t);
   src.stop(t + dur);
 }
+
+// ============= "Happy Birthday to You" as a soft music box =============
+const N = {
+  G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25,
+  D5: 587.33, E5: 659.25, F5: 698.46, G5: 784.0,
+} as const;
+// [note, start beat, length in beats] — 3/4 waltz feel, 4 lines of 6 beats.
+const MELODY: [number, number, number][] = [
+  [N.G4, 0, 0.5], [N.G4, 0.5, 0.5], [N.A4, 1, 1], [N.G4, 2, 1], [N.C5, 3, 1], [N.B4, 4, 2],
+  [N.G4, 6, 0.5], [N.G4, 6.5, 0.5], [N.A4, 7, 1], [N.G4, 8, 1], [N.D5, 9, 1], [N.C5, 10, 2],
+  [N.G4, 12, 0.5], [N.G4, 12.5, 0.5], [N.G5, 13, 1], [N.E5, 14, 1], [N.C5, 15, 1], [N.B4, 16, 1], [N.A4, 17, 2],
+  [N.F5, 18, 0.5], [N.F5, 18.5, 0.5], [N.E5, 19, 1], [N.C5, 20, 1], [N.D5, 21, 1], [N.C5, 22, 2.5],
+];
+
+let melodyPlaying = false;
+
+/** Music-box "Happy Birthday" — gentle bell tones with a soft shimmer. */
+export function playBirthdayMelody() {
+  const c = ac();
+  if (!c || melodyPlaying) return;
+  melodyPlaying = true;
+  const beat = 0.42; // seconds per beat
+  const t0 = c.currentTime + 0.05;
+  const master = c.createGain();
+  master.gain.value = 0.9;
+  // warm the tone slightly with a lowpass "music box" color
+  const tone = c.createBiquadFilter();
+  tone.type = "lowpass";
+  tone.frequency.value = 5200;
+  master.connect(tone).connect(c.destination);
+
+  for (const [f, start, len] of MELODY) {
+    const at = t0 + start * beat;
+    const stop = at + Math.max(len * beat * 1.5, 0.8);
+
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.22, at + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, stop);
+    g.connect(master);
+
+    // fundamental + bell-like partials
+    for (const [mult, vol, detune] of [[1, 1, 0], [2, 0.28, 4], [4, 0.09, -3], [6.05, 0.04, 6]] as const) {
+      const o = c.createOscillator();
+      o.type = "sine";
+      o.frequency.value = f * mult;
+      o.detune.value = detune;
+      const og = c.createGain();
+      og.gain.value = vol;
+      o.connect(og).connect(g);
+      o.start(at);
+      o.stop(stop);
+    }
+  }
+
+  const total = t0 + 24.5 * beat - c.currentTime;
+  window.setTimeout(() => {
+    melodyPlaying = false;
+  }, total * 1000);
+}
