@@ -27,7 +27,7 @@ function Cloud({ c, p }: { c: CloudCfg; p: ReturnType<typeof useSpring> }) {
       alt=""
       aria-hidden
       className="pointer-events-none absolute select-none will-change-transform"
-      style={{ top: c.top, left: c.left, width: c.w, x, y, scale, opacity, filter: `blur(${c.blur ?? 0.5}px) brightness(1.08)` }}
+      style={{ top: c.top, left: c.left, width: c.w, x, y, scale, opacity, filter: `blur(${c.blur ?? 1.5}px) brightness(${c.src === cloud2 ? 1.3 : 1.08})`, maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 72%)", WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 72%)" }}
     />
   );
 }
