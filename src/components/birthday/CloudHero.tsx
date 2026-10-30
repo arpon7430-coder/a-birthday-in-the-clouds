@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from "framer-motion";
-import { playWhoosh } from "./sounds";
+import { playWhoosh, playBirthdayMelody } from "./sounds";
 import sky from "@/assets/sky.jpg";
 import cloud1 from "@/assets/cloud1.png";
 import cloud2 from "@/assets/cloud2.png";
