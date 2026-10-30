@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Birthday page sections live in src/components/birthday/; memory book page photos are set in the PAGE_IMAGES array in MemoryBook.tsx (why: one place to drop in images later).
