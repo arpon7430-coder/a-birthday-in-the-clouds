@@ -1,24 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import PolaroidLineCarousel from "@/components/ui/polaroid-line-carousel";
+import { CloudHero } from "@/components/birthday/CloudHero";
+import { MemoryBook } from "@/components/birthday/MemoryBook";
+import p2 from "@/assets/photo2.jpg.asset.json";
+import p3 from "@/assets/photo3.jpg.asset.json";
+import p4 from "@/assets/photo4.jpg.asset.json";
+import p5 from "@/assets/photo5.jpg.asset.json";
+import p6 from "@/assets/photo6.jpg.asset.json";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Happy Birthday — A Little Sky of Memories" },
+      { name: "description", content: "A birthday surprise: clouds part, photos swing on a string, and a book of memories opens." },
+      { property: "og:title", content: "Happy Birthday — A Little Sky of Memories" },
+      { property: "og:description", content: "Clouds part, photos swing on a string, and a book of memories opens." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const SLIDES = [
+  { image: p2.url, title: "That Smile", caption: "The one that lights up every room." },
+  { image: p3.url, title: "Golden Moments", caption: "Days we never want to forget." },
+  { image: p4.url, title: "Pure Grace", caption: "Elegant, always." },
+  { image: p5.url, title: "Little Joys", caption: "Laughter in every frame." },
+  { image: p6.url, title: "Forever You", caption: "Here's to another beautiful year." },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="bg-background">
+      <CloudHero />
+      <section className="relative">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="pointer-events-none absolute inset-x-0 top-10 z-10 text-center"
+        >
+          <h2 className="font-script text-5xl text-leather md:text-6xl">Captured Moments</h2>
+          <p className="mt-2 font-serif italic text-muted-foreground">Drag the string to see more</p>
+        </motion.div>
+        <PolaroidLineCarousel slides={SLIDES} cardWidth={300} autoplay={4000} />
+      </section>
+      <MemoryBook />
+    </main>
   );
 }
