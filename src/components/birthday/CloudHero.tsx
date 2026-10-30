@@ -38,12 +38,20 @@ export function CloudHero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.4 });
   const whooshed = useRef(false);
+  const melodyPlayed = useRef(false);
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     if (!whooshed.current && v > 0.08) {
       whooshed.current = true;
       playWhoosh();
     } else if (whooshed.current && v < 0.02) {
       whooshed.current = false;
+    }
+    // Music-box "Happy Birthday" as the photo and greeting come into view.
+    if (!melodyPlayed.current && v > 0.5) {
+      melodyPlayed.current = true;
+      playBirthdayMelody();
+    } else if (melodyPlayed.current && v < 0.2) {
+      melodyPlayed.current = false;
     }
   });
 
