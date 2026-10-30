@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { playPageFlip } from "./sounds";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
 import b1 from "@/assets/book1.jpg.asset.json";
@@ -68,8 +69,16 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
 export function MemoryBook() {
   const [flipped, setFlipped] = useState(0);
   const total = LEAVES.length;
-  const next = () => setFlipped((f) => Math.min(total, f + 1));
-  const prev = () => setFlipped((f) => Math.max(0, f - 1));
+  const next = () => {
+    if (flipped >= total) return;
+    playPageFlip();
+    setFlipped(flipped + 1);
+  };
+  const prev = () => {
+    if (flipped <= 0) return;
+    playPageFlip();
+    setFlipped(flipped - 1);
+  };
   const isOpen = flipped > 0 && flipped < total;
   const shift = flipped === 0 ? "-25%" : flipped === total ? "25%" : "0%";
 
