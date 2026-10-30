@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from "framer-motion";
+import { playWhoosh } from "./sounds";
 import sky from "@/assets/sky.jpg";
 import cloud1 from "@/assets/cloud1.png";
 import cloud2 from "@/assets/cloud2.png";
@@ -36,6 +37,15 @@ export function CloudHero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.4 });
+  const whooshed = useRef(false);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (!whooshed.current && v > 0.08) {
+      whooshed.current = true;
+      playWhoosh();
+    } else if (whooshed.current && v < 0.02) {
+      whooshed.current = false;
+    }
+  });
 
   const skyScale = useTransform(p, [0, 1], [1.15, 1]);
   const photoOpacity = useTransform(p, [0.2, 0.5], [0, 1]);
