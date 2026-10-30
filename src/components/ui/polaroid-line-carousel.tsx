@@ -256,8 +256,7 @@ const PL_CSS = [
   ".pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
   "@keyframes pl-in{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}",
   "@media (prefers-reduced-motion:reduce){.pl-cap>*{animation:none}.pl-print{transition:none}}",
-].join("
-")
+].join("\n")
 
 export default function PolaroidLineCarousel({
   slides = DEFAULT_SLIDES,
