@@ -120,16 +120,8 @@ export function MemoryBook() {
                 className="preserve-3d absolute left-1/2 top-0 h-full w-1/2 origin-left will-change-transform"
                 style={{ zIndex: z }}
                 initial={false}
-                animate={{
-                  rotateY: isFlipped ? -180 : 0,
-                  skewY: [0, isFlipped ? -2 : 2, 0],
-                  z: [0, 40, 0],
-                }}
-                transition={{
-                  rotateY: { type: "spring", stiffness: 55, damping: 16, mass: 1 },
-                  skewY: { duration: 1.2, ease: "easeInOut" },
-                  z: { duration: 1.2, ease: "easeInOut" },
-                }}
+                animate={{ rotateY: isFlipped ? -180 : 0 }}
+                transition={{ type: "spring", stiffness: 55, damping: 16, mass: 1 }}
               >
                 <div className="backface-hidden absolute inset-0 shadow-xl">
                   <FaceView face={leaf.front} side="front" />
