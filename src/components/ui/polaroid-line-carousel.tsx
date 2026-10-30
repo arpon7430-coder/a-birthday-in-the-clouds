@@ -513,8 +513,3 @@ export default function PolaroidLineCarousel({
   )
 }
 
-
-demo.tsx
-"use client"
-
-import PolaroidLineCarousel from "@/components/ui/polaroid-line-carousel"
