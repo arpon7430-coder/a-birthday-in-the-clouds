@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
+import b1 from "@/assets/book1.jpg.asset.json";
+import b2 from "@/assets/book2.jpg.asset.json";
+import b3 from "@/assets/book3.jpg.asset.json";
+import b4 from "@/assets/book4.jpg.asset.json";
+import b5 from "@/assets/book5.jpg.asset.json";
+import b6 from "@/assets/book6.jpg.asset.json";
 
 // Each leaf has a front and back face. Leaf 0 front is the cover.
 // Replace `null` with an image URL to fill a page.
-const PAGE_IMAGES: (string | null)[] = [null, null, null, null, null, null, null, null];
+const PAGE_IMAGES: (string | null)[] = [b1.url, b2.url, b3.url, b4.url, b5.url, b6.url];
 
 type Face = { kind: "cover" } | { kind: "page"; n: number } | { kind: "end" };
 
