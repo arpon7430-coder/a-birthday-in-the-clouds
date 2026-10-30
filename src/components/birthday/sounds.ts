@@ -90,8 +90,7 @@ export function playBirthdayMelody() {
   tone.frequency.value = 5200;
   master.connect(tone).connect(c.destination);
 
-  for (const [key, start, len] of MELODY) {
-    const f = N[key];
+  for (const [f, start, len] of MELODY) {
     const at = t0 + start * beat;
     const stop = at + Math.max(len * beat * 1.5, 0.8);
 
