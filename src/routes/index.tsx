@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import PolaroidLineCarousel from "@/components/ui/polaroid-line-carousel";
 import { CloudHero } from "@/components/birthday/CloudHero";
 import { MemoryBook } from "@/components/birthday/MemoryBook";
+import { WishWriter } from "@/components/birthday/WishWriter";
 import p2 from "@/assets/photo2.jpg.asset.json";
 import p3 from "@/assets/photo3.jpg.asset.json";
 import p4 from "@/assets/photo4.jpg.asset.json";
@@ -49,6 +50,7 @@ function Index() {
         <PolaroidLineCarousel slides={SLIDES} cardWidth={300} autoplay={4000} />
       </section>
       <MemoryBook />
+      <WishWriter />
     </main>
   );
 }
