@@ -119,3 +119,20 @@ export function playBirthdayMelody() {
     melodyPlaying = false;
   }, total * 1000);
 }
+
+/** Short balloon pop. */
+export function playPop() {
+  const c = ac();
+  if (!c) return;
+  const t = c.currentTime;
+  const src = noise(c, 0.15);
+  const f = c.createBiquadFilter();
+  f.type = "highpass";
+  f.frequency.value = 900;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.8, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  src.connect(f).connect(g).connect(c.destination);
+  src.start(t);
+  src.stop(t + 0.15);
+}
