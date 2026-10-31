@@ -4,6 +4,7 @@ import PolaroidLineCarousel from "@/components/ui/polaroid-line-carousel";
 import { CloudHero } from "@/components/birthday/CloudHero";
 import { MemoryBook } from "@/components/birthday/MemoryBook";
 import { WishWriter } from "@/components/birthday/WishWriter";
+import { CurtainIntro } from "@/components/birthday/CurtainIntro";
 import { BalloonFinale } from "@/components/birthday/BalloonFinale";
 import p2 from "@/assets/photo2.jpg.asset.json";
 import p3 from "@/assets/photo3.jpg.asset.json";
@@ -36,6 +37,7 @@ const SLIDES = [
 function Index() {
   return (
     <main className="bg-background">
+      <CurtainIntro onEnter={() => {}} />
       <CloudHero />
       <section className="relative">
         <motion.div
