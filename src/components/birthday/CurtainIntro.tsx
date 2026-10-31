@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import curtain from "@/assets/curtain.jpg.asset.json";
+import curtain from "@/assets/images/curtain.jpg";
 import { playWhoosh, playPop, playBirthdayMelody } from "./sounds";
 
 type Stage = "closed" | "opening" | "count" | "wish" | "done";
@@ -152,7 +152,7 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
               }
               transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1] }}
               style={{
-                backgroundImage: `url(${curtain.url})`,
+                backgroundImage: `url(${curtain})`,
                 backgroundSize: "cover",
                 backgroundPosition: side === "left" ? "right center" : "left center",
                 originX: side === "left" ? 0 : 1,
@@ -164,7 +164,7 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
           {/* valance */}
           <div
             className="absolute inset-x-0 top-0 h-16 shadow-2xl"
-            style={{ backgroundImage: `url(${curtain.url})`, backgroundSize: "cover", borderBottom: "4px solid var(--color-gold)" }}
+            style={{ backgroundImage: `url(${curtain})`, backgroundSize: "cover", borderBottom: "4px solid var(--color-gold)" }}
           />
 
           <AnimatePresence>

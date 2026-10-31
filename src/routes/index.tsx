@@ -6,11 +6,11 @@ import { MemoryBook } from "@/components/birthday/MemoryBook";
 import { WishWriter } from "@/components/birthday/WishWriter";
 import { CurtainIntro } from "@/components/birthday/CurtainIntro";
 import { BalloonFinale } from "@/components/birthday/BalloonFinale";
-import p2 from "@/assets/photo2.jpg.asset.json";
-import p3 from "@/assets/photo3.jpg.asset.json";
-import p4 from "@/assets/photo4.jpg.asset.json";
-import p5 from "@/assets/photo5.jpg.asset.json";
-import p6 from "@/assets/photo6.jpg.asset.json";
+import p2 from "@/assets/images/photo2.jpg";
+import p3 from "@/assets/images/photo3.jpg";
+import p4 from "@/assets/images/photo4.jpg";
+import p5 from "@/assets/images/photo5.jpg";
+import p6 from "@/assets/images/photo6.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,11 +27,11 @@ export const Route = createFileRoute("/")({
 });
 
 const SLIDES = [
-  { image: p2.url, title: "That Smile", caption: "The one that lights up every room." },
-  { image: p3.url, title: "Golden Moments", caption: "Days we never want to forget." },
-  { image: p4.url, title: "Pure Grace", caption: "Elegant, always." },
-  { image: p5.url, title: "Little Joys", caption: "Laughter in every frame." },
-  { image: p6.url, title: "Forever You", caption: "Here's to another beautiful year." },
+  { image: p2, title: "That Smile", caption: "The one that lights up every room." },
+  { image: p3, title: "Golden Moments", caption: "Days we never want to forget." },
+  { image: p4, title: "Pure Grace", caption: "Elegant, always." },
+  { image: p5, title: "Little Joys", caption: "Laughter in every frame." },
+  { image: p6, title: "Forever You", caption: "Here's to another beautiful year." },
 ];
 
 function Index() {
