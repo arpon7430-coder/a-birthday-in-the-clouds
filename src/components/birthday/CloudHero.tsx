@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from "framer-motion";
 import { playWhoosh, playBirthdayMelody } from "./sounds";
-import sky from "@/assets/sky.jpg";
-import cloud1 from "@/assets/cloud1.png";
-import cloud2 from "@/assets/cloud2.png";
-import photo from "@/assets/photo1.jpg.asset.json";
+import sky from "@/assets/images/sky.jpg";
+import cloud1 from "@/assets/images/cloud1.png";
+import cloud2 from "@/assets/images/cloud2.png";
+import photo from "@/assets/images/photo1.jpg";
 
 type CloudCfg = { src: string; top: string; left: string; w: string; dx: number; dy: number; s: number; blur?: number };
 
@@ -73,7 +73,7 @@ export function CloudHero() {
             style={{ opacity: photoOpacity, scale: photoScale, y: photoY }}
             className="overflow-hidden rounded-2xl border-4 border-paper shadow-2xl"
           >
-            <img src={photo.url} alt="Birthday girl" className="h-[58vh] w-auto max-w-[85vw] object-cover" />
+            <img src={photo} alt="Birthday girl" className="h-[58vh] w-auto max-w-[85vw] object-cover" />
           </motion.div>
           <motion.h1
             style={{ opacity: textOpacity, y: textY }}

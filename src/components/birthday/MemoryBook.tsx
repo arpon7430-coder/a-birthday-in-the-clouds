@@ -2,16 +2,16 @@ import { useState } from "react";
 import { playPageFlip } from "./sounds";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
-import b1 from "@/assets/book1.jpg.asset.json";
-import b2 from "@/assets/book2.jpg.asset.json";
-import b3 from "@/assets/book3.jpg.asset.json";
-import b4 from "@/assets/book4.jpg.asset.json";
-import b5 from "@/assets/book5.jpg.asset.json";
-import b6 from "@/assets/book6.jpg.asset.json";
+import b1 from "@/assets/images/book1.jpg";
+import b2 from "@/assets/images/book2.jpg";
+import b3 from "@/assets/images/book3.jpg";
+import b4 from "@/assets/images/book4.jpg";
+import b5 from "@/assets/images/book5.jpg";
+import b6 from "@/assets/images/book6.jpg";
 
 // Each leaf has a front and back face. Leaf 0 front is the cover.
 // Replace `null` with an image URL to fill a page.
-const PAGE_IMAGES: (string | null)[] = [b1.url, b2.url, b3.url, b4.url, b5.url, b6.url];
+const PAGE_IMAGES: (string | null)[] = [b1, b2, b3, b4, b5, b6];
 
 type Face = { kind: "cover" } | { kind: "page"; n: number } | { kind: "end" };
 
