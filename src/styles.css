@@ -67,6 +67,14 @@
 }
 
 :root {
+  --candle-wax: oklch(0.93 0.035 85);
+  --candle-wax-shade: oklch(0.65 0.06 70);
+  --candle-wax-light: oklch(0.99 0.015 90);
+  --candle-fire: oklch(0.8 0.18 65);
+  --candle-fire-core: oklch(0.98 0.065 95);
+  --candle-fire-base: oklch(0.62 0.09 240);
+  --candle-soot: oklch(0.16 0.015 50);
+  --candle-smoke: oklch(0.82 0.01 85);
   --radius: 0.625rem;
   --background: oklch(0.96 0.015 75);
   --foreground: oklch(0.22 0.03 40);
@@ -179,3 +187,29 @@
   height: 30.6%;
   clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
 }
+.candle-wax {
+  background: linear-gradient(90deg, var(--candle-wax-shade), var(--candle-wax) 28%, var(--candle-wax-light) 45%, var(--candle-wax) 68%, var(--candle-wax-shade));
+}
+.candle-wax-top {
+  background: radial-gradient(ellipse, var(--candle-wax-shade) 10%, var(--candle-wax) 55%, var(--candle-wax-light));
+}
+.candle-drip { background: var(--candle-wax-light); }
+.candle-wick { background: var(--candle-soot); }
+.candle-flame {
+  transform-origin: 50% 100%;
+  border-radius: 60% 40% 45% 45% / 75% 75% 25% 25%;
+  background: radial-gradient(ellipse at 50% 78%, var(--candle-fire-core), var(--candle-fire) 65%, transparent 85%);
+  box-shadow: 0 0 24px 8px color-mix(in oklab, var(--candle-fire) 20%, transparent);
+}
+.candle-flame-core {
+  border-radius: 50% 50% 35% 35% / 70% 70% 30% 30%;
+  background: var(--candle-fire-core);
+  filter: blur(1px);
+}
+.candle-flame-base {
+  border-radius: 50%;
+  background: var(--candle-fire-base);
+  opacity: 0.65;
+  filter: blur(2px);
+}
+.candle-smoke { background: var(--candle-smoke); }

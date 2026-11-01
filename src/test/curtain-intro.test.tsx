@@ -7,6 +7,7 @@ vi.mock("@/components/birthday/sounds", () => ({
   playWhoosh: vi.fn(),
   playPop: vi.fn(),
   playBirthdayMelody: vi.fn(),
+  playCountdownChime: vi.fn(),
 }));
 
 afterEach(() => {
@@ -37,5 +38,20 @@ describe("Curtain opening", () => {
     expect(screen.getByText("0")).toBeDefined();
     await act(async () => { await vi.advanceTimersByTimeAsync(500); });
     expect(screen.getByText("1")).toBeDefined();
+  });
+
+  it("stops at age 19 and extinguishes the candle before entering", async () => {
+    vi.useFakeTimers();
+    render(<CurtainIntro onEnter={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    for (const delay of [900, 1100, 2200, 500, ...Array.from({ length: 18 }, () => 480)]) {
+      await act(async () => { await vi.advanceTimersByTimeAsync(delay); });
+    }
+    expect(screen.getByText("19")).toBeDefined();
+    await act(async () => { await vi.advanceTimersByTimeAsync(900); });
+    expect(document.querySelector('[data-candle-lit="false"]')).not.toBeNull();
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(screen.queryByText("20")).toBeNull();
+    expect(screen.getByRole("button", { name: "Enter" })).toBeDefined();
   });
 });

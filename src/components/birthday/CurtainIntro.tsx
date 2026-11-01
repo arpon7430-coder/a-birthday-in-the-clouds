@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import curtain from "@/assets/images/curtain.jpg";
-import { playWhoosh, playPop, playBirthdayMelody } from "./sounds";
+import { playWhoosh, playCountdownChime, playBirthdayMelody } from "./sounds";
 import { SofaOpening } from "./SofaOpening";
 
 type Stage = "closed" | "remote" | "tv" | "opening" | "count" | "wish" | "done";
@@ -9,39 +9,39 @@ const TARGET = 19;
 const FLOWERS = ["🌸", "🌺", "🌷", "🌹", "💐", "🌼"];
 
 function Candle({ lit }: { lit: boolean }) {
+  const reducedMotion = useReducedMotion();
   return (
-    <div className="relative mx-auto flex h-40 w-10 flex-col items-center justify-end">
+    <div className="birthday-candle relative mx-auto flex h-40 w-16 flex-col items-center justify-end" data-candle-lit={lit}>
       <AnimatePresence>
         {lit && (
           <motion.div
             key="flame"
-            initial={{ scaleY: 0, opacity: 0 }}
-            animate={{ scaleY: [1, 1.12, 0.95, 1.08, 1], opacity: 1 }}
-            exit={{ scaleY: 0, opacity: 0, y: 10, transition: { duration: 0.6 } }}
-            transition={{ scaleY: { repeat: Infinity, duration: 0.9 }, opacity: { duration: 0.4 } }}
-            style={{
-              originY: 1,
-              background: "radial-gradient(ellipse at 50% 70%, oklch(0.98 0.08 95), oklch(0.82 0.18 70) 45%, oklch(0.62 0.22 35) 75%, transparent 80%)",
-              boxShadow: "0 0 30px 10px oklch(0.85 0.17 75 / 0.55)",
-            }}
-            className="absolute bottom-[104px] h-12 w-6 rounded-[50%_50%_50%_50%/60%_60%_40%_40%]"
-          />
+            initial={{ scaleY: 0.7, opacity: 0 }}
+            animate={reducedMotion ? { opacity: 1 } : { scaleY: [1, 1.06, 0.98, 1.03, 1], rotate: [0, -2, 1, -1, 0], opacity: 1 }}
+            exit={{ scaleY: 0, scaleX: 0.4, opacity: 0, rotate: 12, transition: { duration: 0.65 } }}
+            transition={{ scaleY: { repeat: Infinity, duration: 1.9 }, rotate: { repeat: Infinity, duration: 2.3 }, opacity: { duration: 0.5 } }}
+            className="candle-flame absolute bottom-[106px] h-11 w-5"
+          >
+            <span className="candle-flame-core absolute bottom-1 left-1/2 h-7 w-2 -translate-x-1/2" />
+            <span className="candle-flame-base absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2" />
+          </motion.div>
         )}
-        {!lit && (
+        {!lit && [0, 1, 2].map((i) => (
           <motion.div
-            key="smoke"
-            initial={{ opacity: 0.7, y: 0, scale: 0.6 }}
-            animate={{ opacity: 0, y: -60, scale: 1.6 }}
-            transition={{ duration: 2 }}
-            className="absolute bottom-[110px] h-8 w-4 rounded-full bg-muted-foreground/40 blur-md"
+            key={`smoke-${i}`}
+            initial={{ opacity: 0, y: 0, scale: 0.4 }}
+            animate={{ opacity: [0, 0.3, 0.15, 0], y: -75 - i * 12, x: [0, 7, -5, 10], scale: 1.8 }}
+            transition={{ duration: 2.8, delay: 0.35 + i * 0.22, ease: "easeOut" }}
+            className="candle-smoke absolute bottom-[108px] h-9 w-3 rounded-full blur-sm"
           />
-        )}
+        ))}
       </AnimatePresence>
-      <div className="absolute bottom-[100px] h-3 w-0.5 bg-foreground/80" />
-      <div
-        className="h-[100px] w-8 rounded-t-md"
-        style={{ background: "repeating-linear-gradient(135deg, oklch(0.95 0.03 80) 0 10px, oklch(0.7 0.15 20) 10px 18px)" }}
-      />
+      <div className="candle-wick absolute bottom-[98px] z-10 h-3 w-0.5 rounded-full" />
+      <div className="candle-wax relative h-[100px] w-8 rounded-t-md">
+        <span className="candle-wax-top absolute -top-1 inset-x-0 h-2 rounded-[50%]" />
+        <span className="candle-drip absolute left-1 top-0 h-6 w-1.5 rounded-b-full" />
+        <span className="candle-drip absolute right-1 top-0 h-3 w-1 rounded-b-full" />
+      </div>
     </div>
   );
 }
@@ -50,6 +50,7 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
   const [stage, setStage] = useState<Stage>("closed");
   const [n, setN] = useState(0);
   const [ready, setReady] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     setReady(true);
@@ -63,20 +64,20 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
   useEffect(() => {
     if (stage !== "count") return;
     if (n >= TARGET) {
-      const t = setTimeout(() => { setStage("wish"); playBirthdayMelody(); }, 900);
+      const t = setTimeout(() => { setStage("wish"); playBirthdayMelody(true); }, 900);
       return () => clearTimeout(t);
     }
-    const t = setTimeout(() => { setN((x) => x + 1); playPop(); }, n === 0 ? 500 : 220);
+    const t = setTimeout(() => { setN((x) => x + 1); playCountdownChime(n + 1); }, n === 0 ? 500 : 480);
     return () => clearTimeout(t);
   }, [stage, n]);
 
   useEffect(() => {
     if (stage === "remote") {
-      const t = setTimeout(() => { setStage("tv"); playPop(); }, 900);
+      const t = setTimeout(() => { setStage("tv"); playCountdownChime(); }, 900);
       return () => clearTimeout(t);
     }
     if (stage === "tv") {
-      const t = setTimeout(() => { setStage("opening"); playWhoosh(); }, 1100);
+      const t = setTimeout(() => { setStage("opening"); playWhoosh(true); }, 1100);
       return () => clearTimeout(t);
     }
     if (stage === "opening") {
@@ -109,15 +110,18 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
             {(stage === "count" || stage === "wish") && (
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
                 <Candle lit={stage === "count"} />
-                <motion.div
-                  key={n}
-                  initial={{ scale: 1.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                  className="font-serif text-8xl font-bold text-gold text-glow md:text-9xl"
-                >
-                  {n}
-                </motion.div>
+                <div className="relative mx-auto h-28 w-48 md:h-36" aria-live="off">
+                  <AnimatePresence initial={false}>
+                    <motion.div
+                      key={n}
+                      initial={{ y: reducedMotion ? 0 : 14, opacity: 0, scale: 0.97 }}
+                      animate={{ y: 0, opacity: 1, scale: 1 }}
+                      exit={{ y: reducedMotion ? 0 : -12, opacity: 0, scale: 1.02 }}
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 flex items-center justify-center font-serif text-8xl font-bold tabular-nums text-gold text-glow md:text-9xl"
+                    >{n}</motion.div>
+                  </AnimatePresence>
+                </div>
               </motion.div>
             )}
 
