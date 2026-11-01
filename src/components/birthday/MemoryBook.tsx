@@ -8,6 +8,8 @@ import b3 from "@/assets/images/book3.jpg";
 import b4 from "@/assets/images/book4.jpg";
 import b5 from "@/assets/images/book5.jpg";
 import b6 from "@/assets/images/book6.jpg";
+import cake from "@/assets/images/book-cake.png";
+import balloons from "@/assets/images/book-balloons.png";
 
 // Each leaf has a front and back face. Leaf 0 front is the cover.
 // Replace `null` with an image URL to fill a page.
@@ -50,8 +52,17 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
   }
   const img = PAGE_IMAGES[face.n];
   return (
-    <div className={`flex h-full w-full flex-col bg-paper p-6 ${rounded}`}>
-      <div className="flex flex-1 items-center justify-center overflow-hidden rounded-md border border-border bg-muted">
+    <div className={`relative h-full w-full bg-paper ${rounded}`}>
+      <img
+        src={balloons}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={816}
+        height={816}
+        className={`pointer-events-none absolute top-[1%] h-[12%] w-[16%] object-contain ${face.n % 2 === 0 ? "right-[2%] rotate-12" : "left-[2%] -rotate-12"}`}
+      />
+      <div className="absolute inset-x-[12%] top-[13%] bottom-[15%] flex items-center justify-center overflow-hidden rounded-md border border-border bg-muted">
         {img ? (
           <img src={img} alt={`Memory ${face.n + 1}`} className="h-full w-full object-cover" />
         ) : (
@@ -61,7 +72,16 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
           </div>
         )}
       </div>
-      <p className="mt-3 text-center font-serif text-sm text-muted-foreground">{face.n + 1}</p>
+      <img
+        src={cake}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        width={816}
+        height={816}
+        className={`pointer-events-none absolute bottom-[1%] h-[13%] w-[17%] object-contain ${face.n % 2 === 0 ? "left-[2%] -rotate-6" : "right-[2%] rotate-6"}`}
+      />
+      <p className="absolute inset-x-0 bottom-[4%] text-center font-serif text-sm text-muted-foreground">{face.n + 1}</p>
     </div>
   );
 }
