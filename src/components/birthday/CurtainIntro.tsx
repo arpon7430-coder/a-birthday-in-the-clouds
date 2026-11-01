@@ -83,6 +83,7 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
       const t = setTimeout(() => setStage("count"), 2200);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [stage]);
 
   const open = () => setStage("remote");

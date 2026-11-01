@@ -28,7 +28,7 @@ describe("Curtain opening", () => {
     vi.useFakeTimers();
     render(<CurtainIntro onEnter={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
-    expect(document.querySelector('[data-opening-stage="remote"]')).toBeDefined();
+    expect(document.querySelector('[data-opening-stage="remote"]')).not.toBeNull();
     await act(async () => { await vi.advanceTimersByTimeAsync(900); });
     expect(document.querySelector('[data-opening-stage="tv"]')).not.toBeNull();
     expect(screen.queryByText("0")).toBeNull();
