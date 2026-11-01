@@ -48,6 +48,11 @@ function Candle({ lit }: { lit: boolean }) {
 export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
   const [stage, setStage] = useState<Stage>("closed");
   const [n, setN] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setReady(true);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = stage === "done" ? "" : "hidden";
@@ -171,8 +176,10 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
             {stage === "closed" && (
               <motion.button
                 exit={{ opacity: 0, scale: 0.8 }}
+                disabled={!ready}
+                aria-busy={!ready}
                 onClick={open}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold bg-leather/70 px-12 py-4 font-serif text-xl tracking-[0.3em] text-gold uppercase shadow-2xl backdrop-blur transition hover:bg-gold hover:text-leather"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold bg-leather/70 px-12 py-4 font-serif text-xl tracking-[0.3em] text-gold uppercase shadow-2xl backdrop-blur transition hover:bg-gold hover:text-leather disabled:cursor-wait"
               >
                 Open
               </motion.button>
