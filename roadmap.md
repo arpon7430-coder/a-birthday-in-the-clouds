@@ -1,4 +1,5 @@
 # Image localization
+- [ ] Change only the opening: supplied girl on a sofa, remote press, television on, then existing curtain/countdown; verify the sequence.
 - [x] Recover and verify every original website image: 12 photos, curtain, sky, and two transparent clouds.
 - [x] Store all 16 images in src/assets/images and replace all image-storage references without visual changes; preserve public/favicon.ico.
 - [x] Verify browser image loading, opening and page flips, passing route test, successful automatic builds, and all 16 binaries tracked in the local repository; remote GitHub synchronization is managed by Lovable and was not independently checked.
