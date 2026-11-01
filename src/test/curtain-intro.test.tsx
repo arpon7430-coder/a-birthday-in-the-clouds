@@ -24,10 +24,15 @@ describe("Curtain opening", () => {
     expect(screen.getByRole("button", { name: "Open" }).hasAttribute("disabled")).toBe(false);
   });
 
-  it("starts counting after a single Open click", async () => {
+  it("picks up the remote, turns on the TV, then opens the curtains after one click", async () => {
     vi.useFakeTimers();
     render(<CurtainIntro onEnter={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect(document.querySelector('[data-opening-stage="remote"]')).not.toBeNull();
+    await act(async () => { await vi.advanceTimersByTimeAsync(900); });
+    expect(document.querySelector('[data-opening-stage="tv"]')).not.toBeNull();
+    expect(screen.queryByText("0")).toBeNull();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1100); });
     await act(async () => { await vi.advanceTimersByTimeAsync(2200); });
     expect(screen.getByText("0")).toBeDefined();
     await act(async () => { await vi.advanceTimersByTimeAsync(500); });

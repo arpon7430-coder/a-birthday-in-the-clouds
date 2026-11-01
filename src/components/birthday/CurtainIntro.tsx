@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import curtain from "@/assets/images/curtain.jpg";
 import { playWhoosh, playPop, playBirthdayMelody } from "./sounds";
+import { SofaOpening } from "./SofaOpening";
 
-type Stage = "closed" | "opening" | "count" | "wish" | "done";
+type Stage = "closed" | "remote" | "tv" | "opening" | "count" | "wish" | "done";
 const TARGET = 19;
 const FLOWERS = ["🌸", "🌺", "🌷", "🌹", "💐", "🌼"];
 
@@ -69,11 +70,23 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
     return () => clearTimeout(t);
   }, [stage, n]);
 
-  const open = () => {
-    setStage("opening");
-    playWhoosh();
-    setTimeout(() => setStage("count"), 2200);
-  };
+  useEffect(() => {
+    if (stage === "remote") {
+      const t = setTimeout(() => { setStage("tv"); playPop(); }, 900);
+      return () => clearTimeout(t);
+    }
+    if (stage === "tv") {
+      const t = setTimeout(() => { setStage("opening"); playWhoosh(); }, 1100);
+      return () => clearTimeout(t);
+    }
+    if (stage === "opening") {
+      const t = setTimeout(() => setStage("count"), 2200);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [stage]);
+
+  const open = () => setStage("remote");
 
   const enter = () => {
     setStage("done");
@@ -81,7 +94,7 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
     setTimeout(onEnter, 900);
   };
 
-  const curtainOpen = stage !== "closed";
+  const curtainOpen = stage === "opening" || stage === "count" || stage === "wish" || stage === "done";
 
   return (
     <AnimatePresence>
@@ -173,16 +186,8 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
           />
 
           <AnimatePresence>
-            {stage === "closed" && (
-              <motion.button
-                exit={{ opacity: 0, scale: 0.8 }}
-                disabled={!ready}
-                aria-busy={!ready}
-                onClick={open}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gold bg-leather/70 px-12 py-4 font-serif text-xl tracking-[0.3em] text-gold uppercase shadow-2xl backdrop-blur transition hover:bg-gold hover:text-leather disabled:cursor-wait"
-              >
-                Open
-              </motion.button>
+            {(stage === "closed" || stage === "remote" || stage === "tv") && (
+              <SofaOpening key="sofa" stage={stage} ready={ready} onOpen={open} />
             )}
           </AnimatePresence>
         </motion.div>
