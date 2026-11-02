@@ -6,6 +6,7 @@ import { MemoryBook } from "@/components/birthday/MemoryBook";
 import { WishWriter } from "@/components/birthday/WishWriter";
 import { CurtainIntro } from "@/components/birthday/CurtainIntro";
 import { BalloonFinale } from "@/components/birthday/BalloonFinale";
+import { GiftReveal } from "@/components/birthday/GiftReveal";
 import p2 from "@/assets/images/photo2.jpg";
 import p3 from "@/assets/images/photo3.jpg";
 import p4 from "@/assets/images/photo4.jpg";
@@ -54,6 +55,7 @@ function Index() {
       </section>
       <MemoryBook />
       <WishWriter />
+      <GiftReveal />
       <BalloonFinale />
     </main>
   );

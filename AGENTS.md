@@ -12,3 +12,4 @@
 - Website image binaries live in src/assets/images/ and are imported directly through Vite; keep the favicon in public/ so standalone repository builds do not depend on hosted image metadata.
 - WishWriter renders a fixed birthday greeting rather than calling the AI wish server function, so viewing the wish needs no form submission or AI service.
 - SofaOpening owns the illustrated pre-curtain scene; CurtainIntro controls its timed stages so the existing countdown and main page stay unchanged.
+- GiftReveal owns the click-to-open collage section before BalloonFinale, keeping its reveal state independent of the existing birthday animations.
