@@ -213,3 +213,35 @@
   filter: blur(2px);
 }
 .candle-smoke { background: var(--candle-smoke); }
+
+.gift-box-body {
+  background: linear-gradient(110deg, color-mix(in oklab, var(--leather) 70%, var(--paper)), var(--leather));
+  box-shadow: 0 18px 30px -18px color-mix(in oklab, var(--foreground) 35%, transparent);
+}
+.gift-box-lid {
+  background: linear-gradient(110deg, color-mix(in oklab, var(--leather) 60%, var(--paper)), var(--leather));
+  box-shadow: 0 5px 8px color-mix(in oklab, var(--foreground) 20%, transparent);
+}
+.gift-ribbon {
+  background: linear-gradient(90deg, var(--gold), color-mix(in oklab, var(--gold) 60%, var(--paper)), var(--gold));
+}
+.gift-bow {
+  position: absolute;
+  bottom: 100%;
+  width: 68px;
+  height: 44px;
+  border: 10px solid var(--gold);
+  border-radius: 65% 65% 20% 65%;
+}
+.gift-bow-left { right: 50%; transform: rotate(14deg); transform-origin: bottom right; }
+.gift-bow-right { left: 50%; transform: scaleX(-1) rotate(14deg); transform-origin: bottom left; }
+.gift-bow-knot {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 28px;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: var(--gold);
+}

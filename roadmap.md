@@ -1,4 +1,5 @@
 # Image localization
+- [x] Add and verify a clickable gift box before the balloons, revealing the supplied birthday collage; desktop/mobile reveal verified and existing opening tests pass.
 - [x] Change only the opening: supplied girl on a sofa, remote press, television on, then existing curtain/countdown; sequence verified through Enter, with images loading and tests passing.
 - [x] Recover and verify every original website image: 12 photos, curtain, sky, and two transparent clouds.
 - [x] Store all 16 images in src/assets/images and replace all image-storage references without visual changes; preserve public/favicon.ico.
