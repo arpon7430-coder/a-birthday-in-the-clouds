@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CurtainIntro } from "@/components/birthday/CurtainIntro";
 
 vi.mock("@/components/birthday/sounds", () => ({
@@ -13,9 +13,31 @@ vi.mock("@/components/birthday/sounds", () => ({
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+beforeEach(() => {
+  vi.stubGlobal("Image", class { complete = true; onload = null; onerror = null; src = ""; });
 });
 
 describe("Curtain opening", () => {
+  it("waits for all first-screen images before accepting Open", () => {
+    const pending: { onload: (() => void) | null; onerror: (() => void) | null }[] = [];
+    vi.stubGlobal("Image", class {
+      complete = false;
+      src = "";
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor() { pending.push(this); }
+    });
+    render(<CurtainIntro onEnter={() => {}} />);
+    expect(screen.getByRole("button", { name: "Open" })).toBeDisabled();
+    act(() => { pending[0]?.onload?.(); pending[1]?.onload?.(); });
+    expect(screen.getByRole("button", { name: "Open" })).toBeDisabled();
+    act(() => { pending[2]?.onload?.(); });
+    expect(screen.getByRole("button", { name: "Open" })).toBeEnabled();
+  });
+
   it("does not accept clicks until the opening screen is interactive", () => {
     const container = document.createElement("div");
     container.innerHTML = renderToString(<CurtainIntro onEnter={() => {}} />);

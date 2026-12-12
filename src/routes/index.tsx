@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import PolaroidLineCarousel from "@/components/ui/polaroid-line-carousel";
 import { CloudHero } from "@/components/birthday/CloudHero";
 import { MemoryBook } from "@/components/birthday/MemoryBook";
@@ -16,13 +17,17 @@ import p6 from "@/assets/images/photo6.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Happy Birthday — A Little Sky of Memories" },
-      { name: "description", content: "A birthday surprise: clouds part, photos swing on a string, and a book of memories opens." },
-      { property: "og:title", content: "Happy Birthday — A Little Sky of Memories" },
-      { property: "og:description", content: "Clouds part, photos swing on a string, and a book of memories opens." },
+      { title: "Happy Birthday, Prionti" },
+      { name: "description", content: "Happy Birthday, Prionti — a little sky of memories, warm wishes, and one last surprise for you." },
+      { property: "og:title", content: "Happy Birthday, Prionti" },
+      { property: "og:description", content: "Happy Birthday, Prionti — a little sky of memories, warm wishes, and one last surprise for you." },
+      { property: "og:url", content: "https://skybound-memory-book.lovable.app" },
+      { name: "twitter:title", content: "Happy Birthday, Prionti" },
+      { name: "twitter:description", content: "A little sky of memories, warm wishes, and one last surprise for Prionti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://skybound-memory-book.lovable.app" }],
   }),
   component: Index,
 });
@@ -36,8 +41,13 @@ const SLIDES = [
 ];
 
 function Index() {
+  const [replay, setReplay] = useState(0);
+  const restart = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setReplay((value) => value + 1);
+  };
   return (
-    <main className="bg-background">
+    <main key={replay} className="bg-background">
       <CurtainIntro onEnter={() => {}} />
       <CloudHero />
       <section className="relative">
@@ -56,7 +66,7 @@ function Index() {
       <MemoryBook />
       <WishWriter />
       <GiftReveal />
-      <BalloonFinale />
+      <BalloonFinale onReplay={restart} />
     </main>
   );
 }

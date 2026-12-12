@@ -13,3 +13,6 @@
 - WishWriter renders a fixed birthday greeting rather than calling the AI wish server function, so viewing the wish needs no form submission or AI service.
 - SofaOpening owns the illustrated pre-curtain scene; CurtainIntro controls its timed stages so the existing countdown and main page stay unchanged.
 - GiftReveal owns the click-to-open collage section before BalloonFinale, keeping its reveal state independent of the existing birthday animations.
+- Keep book captions in PAGE_CAPTIONS alongside PAGE_IMAGES so each photo has one editable caption in page order.
+- Replay remounts the birthday experience from the index route so all scene, book, and gift states reset together.
+- Gate the opening controls with useOpeningImages and choose book instructions via useTouchDevice so loading and input capability stay separate from the timed scenes.

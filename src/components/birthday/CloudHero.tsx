@@ -25,6 +25,8 @@ function Cloud({ c, p }: { c: CloudCfg; p: ReturnType<typeof useSpring> }) {
   return (
     <motion.img
       src={c.src}
+      loading="lazy"
+      decoding="async"
       alt=""
       aria-hidden
       className="pointer-events-none absolute select-none will-change-transform"
@@ -66,20 +68,20 @@ export function CloudHero() {
   return (
     <section ref={ref} className="relative h-[350vh]">
       <div className="sticky top-0 h-screen overflow-hidden">
-        <motion.img src={sky} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" style={{ scale: skyScale }} />
+        <motion.img src={sky} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ scale: skyScale }} />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-4">
           <motion.div
             style={{ opacity: photoOpacity, scale: photoScale, y: photoY }}
             className="overflow-hidden rounded-2xl border-4 border-paper shadow-2xl"
           >
-            <img src={photo} alt="Birthday girl" className="h-[58vh] w-auto max-w-[85vw] object-cover" />
+            <img src={photo} alt="Prionti" loading="lazy" decoding="async" className="h-auto max-h-[58vh] w-auto max-w-[85vw] object-contain" />
           </motion.div>
           <motion.h1
             style={{ opacity: textOpacity, y: textY }}
-            className="font-script text-glow text-center text-6xl text-paper md:text-8xl"
+            className="font-script text-glow text-center text-5xl leading-tight text-paper md:text-8xl"
           >
-            Happy Birthday
+            Happy Birthday, Prionti
           </motion.h1>
         </div>
 

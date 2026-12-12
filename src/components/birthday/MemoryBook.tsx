@@ -2,6 +2,8 @@ import { useState } from "react";
 import { playPageFlip } from "./sounds";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTouchDevice } from "@/hooks/use-touch-device";
 import b1 from "@/assets/images/book1.jpg";
 import b2 from "@/assets/images/book2.jpg";
 import b3 from "@/assets/images/book3.jpg";
@@ -14,6 +16,16 @@ import balloons from "@/assets/images/book-balloons.png";
 // Each leaf has a front and back face. Leaf 0 front is the cover.
 // Replace `null` with an image URL to fill a page.
 const PAGE_IMAGES: (string | null)[] = [b1, b2, b3, b4, b5, b6];
+
+// One warm, editable caption for each photo, in page order.
+export const PAGE_CAPTIONS = [
+  "A little joy, just for you.",
+  "May your smile keep shining.",
+  "Here’s to all the beauty ahead.",
+  "Wishing you moments of peace.",
+  "May happiness find you often.",
+  "Keep being wonderfully you.",
+];
 
 type Face = { kind: "cover" } | { kind: "page"; n: number } | { kind: "end" };
 
@@ -30,14 +42,15 @@ const LEAVES: { front: Face; back: Face }[] = (() => {
 })();
 
 function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
+  const touch = useTouchDevice();
   if (face.kind === "cover") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center rounded-r-xl border-l-8 border-leather bg-leather p-8 text-gold shadow-inner">
         <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border-2 border-gold/60">
           <span className="font-serif text-sm uppercase tracking-[0.4em]">Our</span>
-          <h2 className="font-script text-6xl md:text-7xl">Memories</h2>
+          <h2 className="font-script text-3xl sm:text-6xl md:text-7xl">Memories</h2>
           <span className="mt-4 h-px w-16 bg-gold" />
-          <span className="mt-6 font-serif text-xs italic opacity-80">tap to open</span>
+          <span className="mt-6 font-serif text-xs italic opacity-80">{touch ? "Tap" : "Click"} to open</span>
         </div>
       </div>
     );
@@ -46,7 +59,7 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
   if (face.kind === "end") {
     return (
       <div className={`flex h-full w-full items-center justify-center bg-paper ${rounded}`}>
-        <p className="font-script text-4xl text-leather">The end… for now</p>
+        <p className="px-2 text-center font-script text-2xl text-leather sm:text-4xl">The end… for now</p>
       </div>
     );
   }
@@ -62,9 +75,9 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
         height={816}
         className={`pointer-events-none absolute top-[1%] h-[12%] w-[16%] object-contain ${face.n % 2 === 0 ? "right-[2%] rotate-12" : "left-[2%] -rotate-12"}`}
       />
-      <div className="absolute inset-x-[12%] top-[13%] bottom-[15%] flex items-center justify-center overflow-hidden rounded-md border border-border bg-muted">
+      <div className="absolute inset-x-[12%] top-[13%] bottom-[25%] flex items-center justify-center overflow-hidden rounded-md border border-border bg-muted">
         {img ? (
-          <img src={img} alt={`Memory ${face.n + 1}`} className="h-full w-full object-cover" />
+          <img src={img} alt={`Prionti — memory ${face.n + 1}`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
         ) : (
           <div className="flex flex-col items-center gap-2 text-muted-foreground">
             <ImageIcon className="h-10 w-10" />
@@ -72,6 +85,7 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
           </div>
         )}
       </div>
+      <p className="absolute inset-x-[10%] top-[76%] text-center font-serif text-xs leading-tight text-leather sm:text-base">{PAGE_CAPTIONS[face.n]}</p>
       <img
         src={cake}
         alt=""
@@ -79,7 +93,7 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
         loading="lazy"
         width={816}
         height={816}
-        className={`pointer-events-none absolute bottom-[1%] h-[13%] w-[17%] object-contain ${face.n % 2 === 0 ? "left-[2%] -rotate-6" : "right-[2%] rotate-6"}`}
+        className={`pointer-events-none absolute bottom-[1%] h-[10%] w-[14%] object-contain ${face.n % 2 === 0 ? "left-[2%] -rotate-6" : "right-[2%] rotate-6"}`}
       />
       <p className="absolute inset-x-0 bottom-[4%] text-center font-serif text-sm text-muted-foreground">{face.n + 1}</p>
     </div>
@@ -88,6 +102,7 @@ function FaceView({ face, side }: { face: Face; side: "front" | "back" }) {
 
 export function MemoryBook() {
   const [flipped, setFlipped] = useState(0);
+  const touch = useTouchDevice();
   const total = LEAVES.length;
   const next = () => {
     if (flipped >= total) return;
@@ -103,7 +118,7 @@ export function MemoryBook() {
   const shift = flipped === 0 ? "-25%" : flipped === total ? "25%" : "0%";
 
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center gap-10 overflow-hidden bg-background px-4 py-24">
+    <section aria-label="Memory book" className="flex min-h-screen flex-col items-center justify-center gap-10 overflow-hidden bg-background px-4 py-24">
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -125,9 +140,13 @@ export function MemoryBook() {
           animate={{ x: shift }}
           transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
           onClick={next}
-          className="relative mx-auto aspect-[3/2] w-full cursor-pointer"
+          className="relative mx-auto aspect-[1/1] w-full cursor-pointer sm:aspect-[3/2]"
           role="button"
           aria-label="Flip page"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); next(); }
+          }}
         >
           {/* spine shadow when open */}
           <div className={`absolute inset-y-2 left-1/2 w-6 -translate-x-1/2 rounded-full bg-foreground/20 blur-md transition-opacity duration-700 ${isOpen ? "opacity-100" : "opacity-0"}`} />
@@ -155,14 +174,16 @@ export function MemoryBook() {
         </motion.div>
       </motion.div>
 
-      <div className="flex items-center gap-6 font-serif text-leather">
-        <button onClick={prev} disabled={flipped === 0} className="rounded-full border border-leather p-3 transition hover:bg-leather hover:text-paper disabled:opacity-30" aria-label="Previous page">
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <span className="text-sm italic">Click the book to turn a page</span>
-        <button onClick={next} disabled={flipped === total} className="rounded-full border border-leather p-3 transition hover:bg-leather hover:text-paper disabled:opacity-30" aria-label="Next page">
-          <ChevronRight className="h-5 w-5" />
-        </button>
+      <div className="flex w-full flex-col items-center gap-4 font-serif text-leather">
+        <span className="text-center text-sm italic">{touch ? "Tap" : "Click"} the book to turn a page</span>
+        <div className="flex items-center gap-6">
+          <Button variant="outline" onClick={prev} disabled={flipped === 0} className="h-11 border-leather text-leather hover:bg-leather hover:text-paper" aria-label="Previous page">
+            <ChevronLeft />Previous
+          </Button>
+          <Button variant="outline" onClick={next} disabled={flipped === total} className="h-11 border-leather text-leather hover:bg-leather hover:text-paper" aria-label="Next page">
+            Next<ChevronRight />
+          </Button>
+        </div>
       </div>
     </section>
   );

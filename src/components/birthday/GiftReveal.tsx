@@ -8,14 +8,14 @@ export function GiftReveal() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section aria-labelledby="gift-heading" className="overflow-hidden px-4 py-20 md:py-28">
-      <h2 id="gift-heading" className="text-center font-script text-6xl text-leather">Gift</h2>
+    <section aria-labelledby="gift-heading" className="overflow-hidden px-4 py-12 md:py-28">
+      <h2 id="gift-heading" className="text-center font-script text-5xl leading-tight text-leather md:text-6xl">One last surprise for you</h2>
       <motion.div
         initial={{ opacity: 0, y: reducedMotion ? 0 : 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.8 }}
-        className="relative mx-auto mt-10 h-[640px] w-full max-w-lg md:h-[700px]"
+        className="relative mx-auto mt-10 h-[540px] w-full max-w-lg sm:h-[640px] md:h-[700px]"
       >
         <motion.div
           initial={false}
@@ -24,6 +24,8 @@ export function GiftReveal() {
         >
           <motion.img
             src={giftPhoto}
+            loading="lazy"
+            decoding="async"
             alt="A birthday photo collage for Prionti Modak"
             initial={false}
             animate={{
@@ -38,7 +40,7 @@ export function GiftReveal() {
               ease: [0.32, 0, 0.18, 1],
               opacity: { duration: 0.15, delay: opened && !reducedMotion ? 0.45 : 0 },
             }}
-            className="absolute inset-x-0 bottom-0 mx-auto block h-auto w-full max-w-[380px] rounded-sm"
+            className="absolute inset-x-0 bottom-0 mx-auto block h-auto w-full max-w-[300px] rounded-sm sm:max-w-[380px]"
           />
         </motion.div>
         <Button

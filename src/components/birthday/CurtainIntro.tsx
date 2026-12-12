@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import curtain from "@/assets/images/curtain.jpg";
 import { playWhoosh, playCountdownChime, playBirthdayMelody } from "./sounds";
 import { SofaOpening } from "./SofaOpening";
+import { useOpeningImages } from "@/hooks/use-opening-images";
 
 type Stage = "closed" | "remote" | "tv" | "opening" | "count" | "wish" | "done";
 const TARGET = 19;
@@ -50,6 +51,7 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
   const [stage, setStage] = useState<Stage>("closed");
   const [n, setN] = useState(0);
   const [ready, setReady] = useState(false);
+  const imagesReady = useOpeningImages();
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -191,9 +193,15 @@ export function CurtainIntro({ onEnter }: { onEnter: () => void }) {
 
           <AnimatePresence>
             {(stage === "closed" || stage === "remote" || stage === "tv") && (
-              <SofaOpening key="sofa" stage={stage} ready={ready} onOpen={open} />
+              <SofaOpening key="sofa" stage={stage} ready={ready && imagesReady} onOpen={open} />
             )}
           </AnimatePresence>
+          {!imagesReady && (
+            <div role="status" aria-label="Loading birthday surprise" className="absolute inset-0 z-30 flex items-center justify-center bg-foreground">
+              <span className="h-8 w-8 animate-spin rounded-full border-2 border-gold/30 border-t-gold motion-reduce:animate-none" aria-hidden="true" />
+              <span className="sr-only">Loading birthday surprise</span>
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
